@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Dental Charting — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-background': '#f3f6f7',
+        'light-on-background': '#132a30',
+        'light-surface': '#ffffff',
+        'light-on-surface': '#132a30',
+        'light-surface-muted': '#e7f3f1',
+        'light-on-surface-muted': '#5a7077',
+        'light-primary': '#0b7a75',
+        'light-on-primary': '#ffffff',
+        'light-primary-container': '#d5f8f4',
+        'light-on-primary-container': '#003734',
+        'light-border': '#d3dee1',
+        'light-warning': '#a84300',
+        'light-on-warning': '#ffffff',
+        'light-warning-container': '#ffede7',
+        'light-on-warning-container': '#562004',
+        'dark-background': '#0e1719',
+        'dark-on-background': '#e6f0f1',
+        'dark-surface': '#162326',
+        'dark-on-surface': '#e6f0f1',
+        'dark-surface-muted': '#1f3034',
+        'dark-on-surface-muted': '#9bb1b6',
+        'dark-primary': '#4cc3bb',
+        'dark-on-primary': '#0e1719',
+        'dark-primary-container': '#003734',
+        'dark-on-primary-container': '#99f2eb',
+        'dark-border': '#2b3e42',
+        'dark-warning': '#ffa66b',
+        'dark-on-warning': '#0e1719',
+        'dark-warning-container': '#562004',
+        'dark-on-warning-container': '#ffdbcd',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'input': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'input-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[884px] bg-light-background text-light-on-background dark:bg-dark-background dark:text-dark-on-background font-body text-body-md antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header with Back Button (< 760px flow) -->
+  <header class="sticky top-0 z-20 bg-light-surface border-b border-light-border dark:bg-dark-surface dark:border-dark-border px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <!-- COMPONENT: button-with-icon -->
+      <button id="backToPatientsBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="min-h-[44px] px-gutter-md py-gutter-sm rounded bg-light-surface text-light-on-surface border border-light-border dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-border font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+        <span data-design-text-token="label-lg">Patients</span>
+      </button>
+
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded bg-light-surface-muted dark:bg-dark-surface-muted tabular-nums">DEMO-001</span>
+    </div>
+    <div class="flex items-center justify-between gap-gutter-xs">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Offline · Saved on device · 1 waiting</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-warning dark:text-dark-warning">Demo only</span>
+    </div>
+  </header>
+
+  <!-- Full-Screen Patient List View (toggled when tapping ‹ Patients) -->
+  <section id="mobilePatientListView" hidden class="p-gutter-md flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between gap-gutter-sm">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Patients</h1>
+      <button id="mobileNewPatientBtn" type="button" aria-label="New patient" class="w-[52px] h-[52px] rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary inline-flex items-center justify-center">
+        <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      </button>
+    </div>
+
+    <label class="relative flex flex-col w-full">
+      <span class="sr-only">Search patients</span>
+      <span aria-hidden="true" class="material-symbols-outlined absolute left-3 top-3 text-light-on-surface-muted dark:text-dark-on-surface-muted text-[20px]">search</span>
+      <input type="search" placeholder="Search name, phone, MRN" class="min-h-[44px] w-full rounded pl-10 pr-gutter-md py-gutter-sm font-input text-input-md bg-light-surface text-light-on-surface border border-light-border dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-border">
+    </label>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <button type="button" class="mobile-patient-row w-full text-left bg-light-primary-container text-light-on-primary-container border border-light-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container dark:border-dark-primary rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm">Sample Patient</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">DEMO-001</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-80">+1 555-0101</span>
+      </button>
+      <button type="button" class="mobile-patient-row w-full text-left bg-light-surface text-light-on-surface border border-light-border dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm">Test Adult</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">DEMO-002</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">+1 555-0102</span>
+      </button>
+      <button type="button" class="mobile-patient-row w-full text-left bg-light-surface text-light-on-surface border border-light-border dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm">Test Child</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">DEMO-003</span>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">+1 555-0103 · Pediatric</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Mobile Clinical Record View -->
+  <main id="mobileRecordView" class="p-gutter-md flex flex-col gap-gutter-lg">
+
+    <!-- Patient Details -->
+    <section class="bg-light-surface text-light-on-surface border border-light-border dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md">Sample Patient</h1>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Phone</span>
+          <input type="tel" value="+1 555-0101" class="min-h-[44px] w-full rounded px-gutter-md font-input text-input-md bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Visit date</span>
+          <input type="date" value="2026-12-29" class="min-h-[44px] w-full rounded px-gutter-md font-input text-input-md bg-light-surface border border-light-border dark:bg-dark-surface dark:border-dark-border">
+        </label>
+      </div>
+      <div class="min-h-[44px] flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-background border border-light-border dark:bg-dark-background dark:border-dark-border">
+        <span data-design-text-token="body-md" class="font-body text-body-md">Consent recorded</span>
+        <button type="button" role="switch" aria-checked="true" aria-label="Consent recorded" class="relative inline-flex h-7 w-12 shrink-0 rounded-full border-2 border-transparent bg-light-primary dark:bg-dark-primary">
+          <span class="pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-light-surface dark:bg-dark-on-primary"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Dental Chart Card -->
+    <section class="bg-light-surface text-light-on-surface border border-light-border dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Dental chart</h2>
+        <div class="flex items-center gap-gutter-xs" role="group" aria-label="Dentition and numbering">
+          <button type="button" class="min-h-[44px] px-gutter-md inline-flex items-center rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Permanent</button>
+          <button type="button" class="min-h-[44px] px-gutter-md inline-flex items-center rounded border border-light-border dark:border-dark-border font-label text-label-sm">FDI</button>
+        </div>
+      </div>
+      <svg viewBox="0 0 320 432" class="w-full max-w-[280px] mx-auto h-auto" role="img" aria-label="Dental arch chart">
+        <path d="M 46 194 A 114 156 0 0 1 274 194" fill="none" stroke="currentColor" class="text-light-border dark:text-dark-border" stroke-width="1" stroke-dasharray="3 3"></path>
+        <path d="M 52 238 A 108 156 0 0 0 268 238" fill="none" stroke="currentColor" class="text-light-border dark:text-dark-border" stroke-width="1" stroke-dasharray="3 3"></path>
+        <line x1="160" y1="22" x2="160" y2="410" stroke="currentColor" class="text-light-border dark:text-dark-border" stroke-width="1"></line>
+        <rect x="242" y="130" width="20" height="18" rx="5" class="fill-light-primary stroke-light-on-primary-container dark:fill-dark-primary" stroke-width="2"></rect>
+        <rect x="58" y="130" width="20" height="18" rx="5" class="fill-light-surface stroke-light-on-surface-muted dark:fill-dark-surface" stroke-width="1.25"></rect>
+        <rect x="148" y="42" width="13" height="15" rx="4" class="fill-light-surface stroke-light-on-surface-muted dark:fill-dark-surface" stroke-width="1.25"></rect>
+        <rect x="163" y="42" width="13" height="15" rx="4" class="fill-light-surface stroke-light-on-surface-muted dark:fill-dark-surface" stroke-width="1.25"></rect>
+      </svg>
+      <p data-design-text-token="title-sm" class="font-title text-title-sm text-center px-gutter-md py-gutter-xs rounded bg-light-surface-muted dark:bg-dark-surface-muted">
+        Upper left first molar (FDI 26)
+      </p>
+    </section>
+
+    <!-- Active Composite Procedure Card -->
+    <section class="bg-light-surface text-light-on-surface border border-light-border dark:bg-dark-surface dark:text-dark-on-surface dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Composite</h2>
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-muted dark:text-dark-on-surface-muted">Tooth 26 · II · A2</span>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Total Cost</span>
+          <div class="min-h-[44px] px-gutter-md rounded border border-light-border dark:border-dark-border flex items-center font-mono text-mono-md tabular-nums">1500.50</div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">Remaining Balance</span>
+          <div class="min-h-[44px] px-gutter-md rounded bg-light-background border border-light-border dark:bg-dark-background dark:border-dark-border flex items-center font-mono text-mono-md tabular-nums">1000.30</div>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" class="min-h-[44px] w-full rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center">
+      <span data-design-text-token="label-lg">Review visit</span>
+    </button>
+
+  </main>
+
+  <script>
+    (function() {
+      const backBtn = document.getElementById('backToPatientsBtn');
+      const listView = document.getElementById('mobilePatientListView');
+      const recordView = document.getElementById('mobileRecordView');
+
+      backBtn.addEventListener('click', () => {
+        const showingList = !listView.hidden;
+        listView.hidden = showingList;
+        recordView.hidden = !showingList;
+      });
+
+      document.querySelectorAll('.mobile-patient-row').forEach(row => {
+        row.addEventListener('click', () => {
+          listView.hidden = true;
+          recordView.hidden = false;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
